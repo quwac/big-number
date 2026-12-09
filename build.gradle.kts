@@ -11,7 +11,7 @@ group = "dev.quwac"
 version = providers.gradleProperty("version").getOrElse("0.1.0-SNAPSHOT")
 
 dependencies {
-    detektPlugins("dev.detekt:detekt-rules-ktlint-wrapper:2.0.0-alpha.6")
+    detektPlugins("dev.detekt:detekt-rules-ktlint-wrapper:2.0.0-alpha.7")
 }
 
 val isMacOs = System.getProperty("os.name").startsWith("Mac", ignoreCase = true)
@@ -106,7 +106,7 @@ tasks.matching { it.name in xcodeExecutableTestTasks }.configureEach {
 }
 
 detekt {
-    toolVersion = "2.0.0-alpha.6"
+    toolVersion = "2.0.0-alpha.7"
     source.setFrom(files("src", "build.gradle.kts", "settings.gradle.kts"))
     config.setFrom(layout.projectDirectory.file("config/detekt/detekt.yml"))
     buildUponDefaultConfig = true
