@@ -106,7 +106,7 @@ tasks.matching { it.name in xcodeExecutableTestTasks }.configureEach {
 }
 
 detekt {
-    toolVersion = "2.0.0-alpha.6"
+    toolVersion = "2.0.0-alpha.7"
     source.setFrom(files("src", "build.gradle.kts", "settings.gradle.kts"))
     config.setFrom(layout.projectDirectory.file("config/detekt/detekt.yml"))
     buildUponDefaultConfig = true
