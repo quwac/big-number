@@ -9,7 +9,7 @@ workflows:
         - 'jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92'
     '.github/workflows/codeql.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'github/codeql-action@915412ff23e8b7659517e607487dbeae018f2934'
+        - 'github/codeql-action@819595899d1cfe1cc8699600736abce75d59edb3'
         - 'gradle/actions@e8fca55a592a1b6a1217db26eec54c8faaf5aceb'
         - 'jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92'
     '.github/workflows/publish.yml':
@@ -22,9 +22,9 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'github/codeql-action@915412ff23e8b7659517e607487dbeae018f2934':
-        ref: 'v4.39.5'
-        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
+    'github/codeql-action@819595899d1cfe1cc8699600736abce75d59edb3':
+        ref: 'v4.39.6'
+        commit: 'sha1-819595899d1cfe1cc8699600736abce75d59edb3'
         owner_id: 9919
         repo_id: 259445878
     'gradle/actions@e8fca55a592a1b6a1217db26eec54c8faaf5aceb':
