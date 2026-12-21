@@ -11,7 +11,7 @@ group = "dev.quwac"
 version = providers.gradleProperty("version").getOrElse("0.1.0-SNAPSHOT")
 
 dependencies {
-    detektPlugins("dev.detekt:detekt-rules-ktlint-wrapper:2.0.0-alpha.7")
+    detektPlugins("dev.detekt:detekt-rules-ktlint-wrapper:2.0.0-alpha.8")
 }
 
 val isMacOs = System.getProperty("os.name").startsWith("Mac", ignoreCase = true)
