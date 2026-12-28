@@ -128,6 +128,7 @@ val detektRules = tasks.register<Jar>("detektRules") {
     from(zipTree(ktlintWrapper.elements.map { it.single().asFile })) {
         include("dev/detekt/**", "META-INF/services/dev.detekt.api.RuleSetProvider")
         include("META-INF/dev.detekt_detekt-rules-ktlint-wrapper.kotlin_module")
+        include("config/config.yml")
     }
 }
 
