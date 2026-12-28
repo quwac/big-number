@@ -1,7 +1,7 @@
 @file:OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
 
 plugins {
-    kotlin("multiplatform") version "2.4.21"
+    kotlin("multiplatform") version "2.5.0"
     id("com.android.kotlin.multiplatform.library") version "9.5.3"
     id("dev.detekt") version "2.0.0-alpha.7"
     id("com.vanniktech.maven.publish") version "0.37.0"
