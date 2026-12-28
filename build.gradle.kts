@@ -3,7 +3,7 @@
 plugins {
     kotlin("multiplatform") version "2.4.21"
     id("com.android.kotlin.multiplatform.library") version "9.5.3"
-    id("dev.detekt") version "2.0.0-alpha.7"
+    id("dev.detekt") version "2.0.0-alpha.8"
     id("com.vanniktech.maven.publish") version "0.37.0"
 }
 
@@ -11,7 +11,13 @@ group = "dev.quwac"
 version = providers.gradleProperty("version").getOrElse("0.1.0-SNAPSHOT")
 
 dependencies {
-    detektPlugins("dev.detekt:detekt-rules-ktlint-wrapper:2.0.0-alpha.7")
+    detektPlugins("dev.detekt:detekt-rules-ktlint-wrapper:2.0.0-alpha.8")
+}
+
+configurations.matching { it.name == "detekt" || it.name == "detektPlugins" }.configureEach {
+    resolutionStrategy.dependencySubstitution {
+        substitute(module("org.lz4:lz4-java")).using(module("at.yawk.lz4:lz4-java:1.16.0"))
+    }
 }
 
 val isMacOs = System.getProperty("os.name").startsWith("Mac", ignoreCase = true)
@@ -106,11 +112,27 @@ tasks.matching { it.name in xcodeExecutableTestTasks }.configureEach {
 }
 
 detekt {
-    toolVersion = "2.0.0-alpha.7"
+    toolVersion = "2.0.0-alpha.8"
     source.setFrom(files("src", "build.gradle.kts", "settings.gradle.kts"))
     config.setFrom(layout.projectDirectory.file("config/detekt/detekt.yml"))
     buildUponDefaultConfig = true
     basePath.set(rootDir)
+}
+
+// The wrapper bundles old LZ4 and Guava classes. Use its rules with the separately resolved libraries.
+val detektPlugins = configurations.getByName("detektPlugins")
+val ktlintWrapper = detektPlugins.filter { it.name.startsWith("detekt-rules-ktlint-wrapper-") }
+val detektRules = tasks.register<Jar>("detektRules") {
+    archiveFileName.set("detekt-ktlint-rules.jar")
+    destinationDirectory.set(layout.buildDirectory.dir("detekt"))
+    from(zipTree(ktlintWrapper.elements.map { it.single().asFile })) {
+        include("dev/detekt/**", "META-INF/services/dev.detekt.api.RuleSetProvider")
+        include("META-INF/dev.detekt_detekt-rules-ktlint-wrapper.kotlin_module")
+    }
+}
+
+tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
+    pluginClasspath.setFrom(detektRules, detektPlugins - ktlintWrapper)
 }
 
 tasks.named<dev.detekt.gradle.Detekt>("detekt") {
